@@ -10,8 +10,7 @@ import {
   LogOut,
   Settings,
 } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
+import { Button } from "../ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,15 +18,16 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "../ui/dropdown-menu";
+// import { Sheet, SheetTrigger, } from "../ui/sheet";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet";
-import { Badge } from "@/components/ui/badge";
+} from  "../ui/sheet";
+// import { Badge } from "../ui/dropdown-menu";
 
 export function Navbar() {
   return (

@@ -1,4 +1,5 @@
-import { Navbar } from "@/components/shared/Navbar";
+import { Footer } from "@/src/components/shared/Footer";
+import { Navbar } from "@/src/components/shared/Navbar";
 
 export default function RootLayout({
   children,
@@ -6,14 +7,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={` h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <Navbar/>
-        {children}
-        </body>
-    </html>
+    <div className="min-h-full flex flex-col w-11/12 mx-auto">
+      <Navbar />
+      {children}
+      <Footer />
+    </div>
   );
 }
