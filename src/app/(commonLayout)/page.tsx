@@ -3,16 +3,33 @@ import { HowItWorks } from "@/src/components/shared/HowItWorks";
 import { NearbyBuses } from "@/src/components/shared/NearbyBuses";
 import { PartnerCTA } from "@/src/components/shared/PartnerCTA";
 import { QuickActions } from "@/src/components/shared/QuickActions";
-import Image from "next/image";
 
 export default function Home() {
   return (
     <>
-      <HeroSection />
-      <QuickActions />
-      <HowItWorks />
-      <NearbyBuses />
-      <PartnerCTA />
+      <section className="bg-linear-to-b from-secondary/30 to-background ">
+        <div className="w-11/12 mx-auto">
+          <HeroSection />
+        </div>
+      </section>
+
+      <div className="w-11/12 mx-auto">
+        <QuickActions />
+      </div>
+
+      <section className="bg-secondary/20">
+        <div className="w-11/12 mx-auto">
+          <HowItWorks />
+        </div>
+      </section>
+
+      <div className="w-11/12 mx-auto">
+        <NearbyBuses />
+      </div>
+
+      <div className="w-11/12 mx-auto">
+        <PartnerCTA />
+      </div>
     </>
   );
 }

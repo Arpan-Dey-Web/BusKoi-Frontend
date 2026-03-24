@@ -1,4 +1,4 @@
-import { Users, Clock, Wind } from "lucide-react";
+import { Users, Clock } from "lucide-react";
 import { Card } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
@@ -8,72 +8,77 @@ export function NearbyBuses() {
     {
       name: "Victor Classic",
       route: "Sadarghat - Gazipur",
-      eta: "4 min",
+      eta: "4m",
       crowd: "Green",
       ac: false,
     },
     {
       name: "Turag Transport",
       route: "Jatrabari - Tongi",
-      eta: "12 min",
+      eta: "12m",
       crowd: "Yellow",
       ac: false,
     },
     {
       name: "Green Line",
       route: "Farmgate - Banani",
-      eta: "18 min",
+      eta: "18m",
       crowd: "Red",
       ac: true,
     },
   ];
 
   return (
-    <section className="container px-4 py-8 space-y-4">
-      <div className="flex justify-between items-center">
-        <h2 className="text-xl font-bold tracking-tight">Nearby Buses</h2>
-        <Button variant="link" className="text-primary">
+    <section className=" px-4 py-16 space-y-6">
+      <div className="flex justify-between items-end">
+        <div>
+          <h2 className="text-2xl font-bold text-foreground">Nearby Buses</h2>
+          <p className="text-sm text-muted-foreground">
+            Updated live by active commuters
+          </p>
+        </div>
+        <Button variant="link" className="text-primary font-bold">
           View All
         </Button>
       </div>
 
-      <div className="space-y-3">
+      <div className="grid gap-4">
         {buses.map((bus, idx) => (
           <Card
             key={idx}
-            className="overflow-hidden border-l-4 border-l-primary"
+            className="p-5 border-l-4 border-l-primary bg-card hover:bg-secondary/5 transition-colors shadow-sm"
           >
-            <div className="p-4 flex items-center justify-between">
+            <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold">{bus.name}</span>
+                  <span className="font-bold text-foreground">{bus.name}</span>
                   {bus.ac && (
-                    <Badge variant="outline" className="text-[10px] h-4">
+                    <Badge className="bg-primary/10 text-primary border-none text-[10px]">
                       AC
                     </Badge>
                   )}
                 </div>
-                <p className="text-xs text-muted-foreground">{bus.route}</p>
+                <p className="text-xs text-muted-foreground font-medium">
+                  {bus.route}
+                </p>
               </div>
 
-              <div className="text-right space-y-2">
-                <div className="flex items-center justify-end text-primary font-bold">
-                  <Clock className="h-3 w-3 mr-1" />
-                  <span>{bus.eta}</span>
+              <div className="text-right space-y-1.5">
+                <div className="flex items-center justify-end text-primary font-black">
+                  <Clock className="h-4 w-4 mr-1" /> {bus.eta}
                 </div>
-                {/* Crowd Density Indicator */}
-                <div className="flex items-center gap-1 justify-end">
+                <div className="flex items-center gap-1.5 justify-end">
                   <Users
                     className={`h-4 w-4 ${
                       bus.crowd === "Green"
-                        ? "text-green-500"
+                        ? "text-emerald-500"
                         : bus.crowd === "Yellow"
-                          ? "text-yellow-500"
-                          : "text-red-500"
+                          ? "text-accent"
+                          : "text-destructive"
                     }`}
                   />
-                  <span className="text-[10px] font-medium uppercase">
-                    {bus.crowd} Status
+                  <span className="text-[10px] font-black text-muted-foreground uppercase">
+                    {bus.crowd} CAPACITY
                   </span>
                 </div>
               </div>

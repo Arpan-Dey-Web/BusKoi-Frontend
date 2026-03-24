@@ -7,7 +7,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="min-h-full flex flex-col w-11/12 mx-auto">
+    <div className="min-h-full flex flex-col ">
       <Navbar />
       {children}
       <Footer />

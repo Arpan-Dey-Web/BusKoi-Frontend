@@ -1,58 +1,45 @@
-import { QrCode, MapPin, Wallet } from "lucide-react";
+import { LogOut, QrCode, Smartphone } from "lucide-react";
+import { Card } from "../ui/card";
 
 export function HowItWorks() {
   const steps = [
     {
-      icon: <QrCode className="h-10 w-10 text-primary" />,
-      title: "Scan to Board",
-      description:
-        "Scan the conductor's QR code when you get on. No need to ask for the fare immediately.",
+      icon: <QrCode className="h-10 w-10" />,
+      t: "Scan to Board",
+      d: "Scan the conductor's QR code at the bus entrance.",
     },
     {
-      icon: <MapPin className="h-10 w-10 text-primary" />,
-      title: "Track Your Trip",
-      description:
-        "Watch your journey live on the map. See exactly where you are and your current fare.",
+      icon: <Smartphone className="h-10 w-10" />,
+      t: "Live Tracking",
+      d: "Watch your fare and journey progress in real-time.",
     },
     {
-      icon: <Wallet className="h-10 w-10 text-primary" />,
-      title: "Automatic Payment",
-      description:
-        "Scan again when getting off. The exact distance-based fare is deducted from your wallet.",
+      icon: <LogOut className="h-10 w-10" />,
+      t: "Scan to Alight",
+      d: "Scan again when getting off. Fare is paid instantly.",
     },
   ];
 
   return (
-    <section className="py-16 bg-slate-50">
-      <div className="container px-4">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            Goodbye Khuchra Problems
-          </h2>
-          <p className="text-muted-foreground">
-            The smartest way to commute in Dhaka. Simple, transparent, and
-            cashless.
-          </p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-8">
-          {steps.map((step, index) => (
-            <div
-              key={index}
-              className="relative p-6 bg-white rounded-2xl shadow-sm border hover:shadow-md transition-shadow"
-            >
-              <div className="mb-4 w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                {step.icon}
-              </div>
-              <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {step.description}
-              </p>
-              {index < 2 && (
-                <div className="hidden md:block absolute top-1/2 -right-4 w-8 h-px bg-slate-300" />
-              )}
+    <section className="py-24">
+      <h2 className="text-4xl font-extrabold text-center mb-16 text-foreground tracking-tight">
+        3 Steps to a Smarter Ride
+      </h2>
+      <div className="grid md:grid-cols-3 gap-10">
+        {steps.map((s, i) => (
+          <Card
+            key={i}
+            className="p-10 text-center space-y-6 bg-card border-border shadow-sm rounded-[2.5rem] hover:shadow-xl transition-shadow"
+          >
+            <div className="mx-auto w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center text-primary mb-2">
+              {s.icon}
             </div>
-          ))}
-        </div>
+            <h3 className="text-2xl font-bold text-foreground">{s.t}</h3>
+            <p className="text-muted-foreground leading-relaxed font-medium">
+              {s.d}
+            </p>
+          </Card>
+        ))}
       </div>
     </section>
   );
